@@ -58,3 +58,25 @@
 ## 许可证
 
 当前模板内容可按仓库实际 LICENSE 使用；如需对外发布，请补充明确的 LICENSE 文件。
+
+## Agent Skills
+
+| Skill | 用途 |
+|---|---|
+| `skills/01-requirement-to-prd/SKILL.md` | 需求分析与 PRD 生成 |
+| `skills/02-design-and-plan/SKILL.md` | 架构设计、接口/数据/UI 规格与任务规划 |
+| `skills/03-implement-and-verify/SKILL.md` | 受控编码、测试与证据生成 |
+| `skills/04-bugfix-and-refactor/SKILL.md` | 缺陷修复与安全重构 |
+
+## 核心模板
+
+Project Brief、PRD、Business Rules、Architecture/SDD、Data Model、API Contract、UI Spec、Feature Spec、Implementation Plan、Tasks、Test Spec、ADR、Security Review、Traceability Matrix、Verification Report、Definition of Done、Release Checklist、Runbook、Changelog。
+
+## 工作流
+
+- `workflows/production-feature-workflow.md`：从需求到生产发布的完整功能工作流。
+- `workflows/bugfix-workflow.md`：缺陷复现、定位、修复与回归工作流。
+
+## 重要说明
+
+TSFS-AE 是工程治理与文档模板，不会自动保证软件达到生产级。生产就绪必须以项目真实测试、代码审查、安全评估、性能验证、运维演练和明确的人类审批为依据。模板需结合项目风险和适用法规裁剪。
