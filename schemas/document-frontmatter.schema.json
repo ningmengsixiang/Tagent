@@ -1,0 +1,18 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"TSFS-AE Document Frontmatter",
+  "type":"object",
+  "required":["id","title","status","version"],
+  "properties":{
+    "id":{"type":"string","pattern":"^[A-Z]+-[A-Z0-9-]+$"},
+    "title":{"type":"string","minLength":1},
+    "status":{"enum":["DRAFT","IN_REVIEW","APPROVED","IMPLEMENTING","VERIFYING","VERIFIED","CONVERGED","RELEASED","DEPRECATED","BLOCKED"]},
+    "version":{"type":"string"},
+    "owner":{"type":"string"},
+    "created":{"type":"string","format":"date"},
+    "updated":{"type":"string","format":"date"},
+    "related":{"type":"array","items":{"type":"string"}},
+    "requirements":{"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties":true
+}
