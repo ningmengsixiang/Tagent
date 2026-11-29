@@ -72,3 +72,20 @@
 7. 对话中的临时描述
 
 不得静默选择其中一个版本；应报告冲突并提出修订建议。
+
+
+## 8. TSFS-AE Control Plane
+
+对本仓库标准本身进行修改时，必须执行：
+- `python scripts/tsfs.py validate`
+- `python scripts/tsfs.py feature templates/feature`
+- `python scripts/tsfs.py traceability templates/feature/traceability.csv`
+- `python -m unittest discover -s tests -v`
+
+在采用 TSFS-AE 的业务项目中：
+- 复制并审查 `.agent/control-plane.yml`，不要直接沿用示例项目 ID。
+- 每个功能使用 `templates/feature/` 完整文档包。
+- 先由产品/技术负责人批准规格和实施计划，再分配实现任务。
+- 使用 Task Contract 限定子 Agent 的允许路径、依赖、验收标准和证据。
+- 状态流转和审批要求见 `docs/standard/07-agent-state-machine.md`。
+- 质量门禁 CLI 的适用范围和限制见 README；不得把模板仓库门禁误当成业务代码门禁。
