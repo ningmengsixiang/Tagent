@@ -1,0 +1,12 @@
+{
+  "standard": "TSFS-AE",
+  "project_id": "YOUR-PROJECT-ID",
+  "status": "DRAFT",
+  "profile": "production",
+  "history": [
+    {
+      "status": "DRAFT",
+      "note": "Initialize project state"
+    }
+  ]
+}
