@@ -1,0 +1,47 @@
+version: "1.0"
+standard: TSFS-AE
+project:
+  id: TAGENT
+  name: Tagent
+  default_branch: main
+  docs_root: docs
+  feature_root: docs/features
+  state_file: .tsfs/state.json
+profiles:
+  prototype:
+    require_security_review: false
+    require_performance_evidence: false
+  production:
+    require_security_review: true
+    require_performance_evidence: true
+    require_rollback_plan: true
+gates:
+  G0_context:
+    required: [AGENTS.md, .agent/constitution.md, .agent/operating-rules.md]
+  G1_specification:
+    required: [spec.md, acceptance_criteria]
+  G2_design:
+    required: [plan.md, architecture_impact, data_api_impact]
+  G3_task_readiness:
+    required: [tasks.md, dependency_map, definition_of_done]
+  G4_implementation:
+    required: [implementation_summary, changed_files]
+  G5_verification:
+    required: [test_results, verification_report]
+  G6_traceability:
+    required: [traceability.csv]
+  G7_security:
+    required_by_profile: production
+  G8_release:
+    required_by_profile: production
+agent_limits:
+  may_change_scope_without_approval: false
+  may_approve_own_high_risk_change: false
+  may_deploy_production: false
+  may_mark_not_run_as_pass: false
+  may_modify_acceptance_criteria_during_implementation: false
+risk_levels:
+  R0: "文档、注释、无行为变化"
+  R1: "局部、可逆、低影响代码变更"
+  R2: "跨模块、数据/API/权限/依赖变化；需人工评审"
+  R3: "安全敏感、不可逆迁移、生产操作、重大合规风险；需明确书面批准"
