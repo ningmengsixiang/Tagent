@@ -80,3 +80,39 @@ Project Brief、PRD、Business Rules、Architecture/SDD、Data Model、API Contr
 ## 重要说明
 
 TSFS-AE 是工程治理与文档模板，不会自动保证软件达到生产级。生产就绪必须以项目真实测试、代码审查、安全评估、性能验证、运维演练和明确的人类审批为依据。模板需结合项目风险和适用法规裁剪。
+
+## Agent 工程控制层（Control Plane）
+
+本仓库已提供一个无第三方依赖的 Python CLI，用于执行基础工程门禁：
+
+```bash
+# 检查标准仓库、必需文件、Skills frontmatter 和 JSON Schema
+python scripts/tsfs.py validate
+
+# 从模板复制 Feature Bundle 后校验
+python scripts/tsfs.py feature docs/features/FEAT-001
+
+# 单独检查需求追踪 CSV
+python scripts/tsfs.py traceability docs/features/FEAT-001/traceability.csv
+
+# 初始化项目生命周期状态（不会覆盖已有文件）
+python scripts/tsfs.py state-init --path .tsfs/state.json
+
+# 受控状态流转；进入审批/发布阶段必须提供审批人
+python scripts/tsfs.py transition APPROVED --path .tsfs/state.json --approver engineering-owner --note "Design review passed"
+```
+
+### 控制层目录
+
+| 路径 | 作用 |
+|---|---|
+| `.agent/control-plane.yml` | 项目配置、风险等级、门禁和 Agent 权限边界 |
+| `docs/standard/09-agent-control-plane.md` | 多 Agent 角色、职责与控制架构 |
+| `docs/standard/10-agent-task-contract.md` | 子 Agent 任务输入/输出契约 |
+| `docs/standard/11-implementation-playbook.md` | 初始化、新功能、存量系统实施手册 |
+| `templates/feature/` | 一次功能交付所需的完整文档包 |
+| `scripts/tsfs.py` | 本地质量检查与生命周期状态 CLI |
+| `tests/` | 控制层自动化单元测试 |
+| `.github/workflows/tsfs-ae-quality.yml` | Pull Request / main 分支自动门禁 |
+
+CI 当前验证标准文件、Feature 模板、追踪 CSV 和控制层单元测试。它**不会**替代业务项目自身的 build、lint、类型检查、安全扫描、集成/E2E、性能测试或人工审批；这些命令需在采用项目中按真实技术栈配置。
