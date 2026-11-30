@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TSFS-AE Task Plan",
+  "type": "object",
+  "required": ["feature_id", "tasks"],
+  "properties": {
+    "feature_id": {"type":"string","pattern":"^FEAT-[A-Z0-9-]+$"},
+    "tasks": {"type":"array","minItems":1,"items":{
+      "type":"object",
+      "required":["id","role","title","depends_on","allowed_paths","acceptance_criteria","verification"],
+      "properties":{
+        "id":{"type":"string","pattern":"^TASK-[A-Z0-9-]+$"},
+        "role":{"enum":["product-analyst","architect","planner","implementer","qa","release"]},
+        "title":{"type":"string","minLength":1},
+        "depends_on":{"type":"array","items":{"type":"string"}},
+        "allowed_paths":{"type":"array","items":{"type":"string"}},
+        "acceptance_criteria":{"type":"array","minItems":1,"items":{"type":"string"}},
+        "verification":{"type":"array","minItems":1,"items":{"type":"string"}},
+        "risk":{"enum":["R0","R1","R2","R3"]}
+      }
+    }}
+  }
+}
