@@ -27,5 +27,7 @@ jobs:
         run: python scripts/tsfs.py feature templates/feature
       - name: Validate traceability template
         run: python scripts/tsfs.py traceability templates/feature/traceability.csv
-      - name: Run control-plane unit tests
+      - name: Validate Orchestrator V2 example plan
+        run: python scripts/tsfs_orchestrator.py validate-plan templates/feature/tasks.json
+      - name: Run control-plane and orchestrator unit tests
         run: python -m unittest discover -s tests -v
