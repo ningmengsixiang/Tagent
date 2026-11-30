@@ -116,3 +116,25 @@ python scripts/tsfs.py transition APPROVED --path .tsfs/state.json --approver en
 | `.github/workflows/tsfs-ae-quality.yml` | Pull Request / main 分支自动门禁 |
 
 CI 当前验证标准文件、Feature 模板、追踪 CSV 和控制层单元测试。它**不会**替代业务项目自身的 build、lint、类型检查、安全扫描、集成/E2E、性能测试或人工审批；这些命令需在采用项目中按真实技术栈配置。
+
+
+## Agent Orchestrator V2（可插拔编排骨架）
+
+V2 增加了任务 DAG、角色卡、结构化任务/结果契约、Feature Bundle 初始化、审批记录、状态查看和 dry-run 调度。
+
+```bash
+# 初始化一个独立功能目录（不会覆盖已有目录）
+python scripts/tsfs_orchestrator.py init-feature FEAT-001 --title "用户注册"
+
+# 校验任务依赖图，检测重复 ID、未知依赖和循环依赖
+python scripts/tsfs_orchestrator.py validate-plan docs/features/FEAT-001/tasks.json
+
+# 只输出拓扑执行顺序；不会调用模型或修改业务代码
+python scripts/tsfs_orchestrator.py run docs/features/FEAT-001/tasks.json --dry-run
+
+# 查看编排状态、记录人工审批
+python scripts/tsfs_orchestrator.py status docs/features/FEAT-001/orchestration.json
+python scripts/tsfs_orchestrator.py approve docs/features/FEAT-001/orchestration.json --gate implementation --approver owner
+```
+
+**运行边界：** 当前提供的是确定性编排骨架，不包含 LLM Runtime。未配置宿主 Provider 时，非 dry-run 执行会明确阻断。Codex、Claude Code 等环境需分别实现 Provider Adapter，并在适配器内落实路径白名单、权限隔离、任务结果契约、重试上限和证据采集；不得将 dry-run 或 NOT_RUN 视为任务完成。

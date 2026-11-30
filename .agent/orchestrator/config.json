@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "execution_mode": "dry-run",
+  "provider": "none",
+  "max_parallel_tasks": 3,
+  "max_retries": 1,
+  "require_human_approval_before_implementation": true,
+  "require_human_approval_before_release": true,
+  "risk_policy": {"R0":"automatic", "R1":"review", "R2":"explicit_approval", "R3":"blocked_without_owner"},
+  "roles_dir": ".agent/orchestrator/roles",
+  "contracts_dir": ".agent/orchestrator/contracts"
+}
