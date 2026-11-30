@@ -1,0 +1,15 @@
+{
+  "feature_id": "FEAT-001",
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "role": "product-analyst",
+      "title": "完善需求规格与验收标准",
+      "depends_on": [],
+      "allowed_paths": ["docs/features/FEAT-001/**"],
+      "acceptance_criteria": ["PRD 范围与业务规则明确", "每项需求具有唯一 AC"],
+      "verification": ["人工规格评审"],
+      "risk": "R1"
+    }
+  ]
+}
